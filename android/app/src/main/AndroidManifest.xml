@@ -1,6 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Read-only access to on-device audio. READ_MEDIA_AUDIO covers
+         Android 13 (API 33) and up; below that the storage-wide read
+         permission is the only option. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
     <application
-        android:label="ragam_mobile"
+        android:label="Ragam"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
